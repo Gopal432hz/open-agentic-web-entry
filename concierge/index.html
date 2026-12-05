@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodstar Concierge (demo)</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header><span class="brand">Nodstar Concierge</span><span class="tag">Open Agentic Web demo</span></header>
+<main>
+  <section class="hero">
+    <h1>Your own assistant, in your own browser</h1>
+    <p>Built around conversation. Private by design. Approval before use. This concierge keeps a short errand list and can ask other agentic websites for help, only after you say yes.</p>
+  </section>
+  <section>
+    <h2>Errands</h2>
+    <form id="errand-form">
+      <label>New errand <input name="text" maxlength="140" required></label>
+      <button type="submit">Add</button>
+    </form>
+    <p id="errand-message" role="status"></p>
+    <p id="errand-empty">No errands yet.</p>
+    <ul id="errand-list"></ul>
+  </section>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the Concierge</h2>
+    <p>Try: "What can you do?" or "How do I find out what documents a motor claim needs?" The concierge asks your permission before it contacts another site. Your messages go to the AI provider you choose below.</p>
+    <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+  <section>
+    <h2>Partner sites</h2>
+    <p>The concierge can ask <a id="partner-link" href="http://127.0.0.1:8082/">ClaimSaathi Claims Desk</a> about insurance claims.</p>
+  </section>
+</main>
+</body>
+</html>
