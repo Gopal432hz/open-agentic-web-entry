@@ -1,0 +1,65 @@
+{
+  "brand": "ClaimSaathi Claims Desk Assistant",
+  "networks": [
+    {
+      "name": "claimsaathi_desk",
+      "front_man": "claims_desk_assistant",
+      "hocon": "./claimsaathi_desk.network.json",
+      "description": "Ask which documents a claim needs, how long it takes and what each stage means, or ask for a callback on your claim.",
+      "tags": ["agentified-website", "insurance", "demo"],
+      "sample_queries": [
+        "Which documents do I need for a motor claim?",
+        "How long does a health claim usually take?",
+        "What does the stage Documents under review mean?",
+        "Ask the desk to call me back this afternoon about my claim.",
+        "Can you approve my claim right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "claimsaathi_desk",
+    "front_man": "claims_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#0f766e" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "claimsaathi_desk",
+        "front_man": "claims_desk_assistant",
+        "aliases": ["claimsaathi_desk", "claims_desk_assistant"],
+        "url": "claimsaathi_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_claims_desk_info", "request_claim_callback"]
+  }
+}

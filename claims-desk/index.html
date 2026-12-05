@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimSaathi Claims Desk (demo)</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header><span class="brand">ClaimSaathi Claims Desk</span><span class="tag">Demo site, fictional data</span></header>
+<main>
+  <section class="hero">
+    <h1>Insurance claims, explained plainly</h1>
+    <p>A demo claims desk for the Open Agentic Web Challenge. It has an AI assistant that runs in your browser and that other agentic websites can ask, after you agree.</p>
+  </section>
+  <section>
+    <h2>What each claim needs</h2>
+    <table>
+      <thead><tr><th>Claim type</th><th>Documents</th><th>Typical time</th></tr></thead>
+      <tbody id="types-body"></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Check your claim</h2>
+    <p>Demo claims: reference CS-48213 with last name Rao, CS-51877 with Menon, CS-39004 with Iyer.</p>
+    <form id="lookup-form">
+      <label>Claim reference <input name="claimId" autocomplete="off" required></label>
+      <label>Last name <input name="lastName" autocomplete="family-name" required></label>
+      <button type="submit">Check</button>
+    </form>
+    <div id="lookup-result" role="status"></div>
+  </section>
+  <section>
+    <h2>Contact</h2>
+    <p id="contact">Claims helpline (demo): 1800-000-0000, Monday to Saturday, 9 am to 7 pm IST. Email: desk@claimsaathi.example</p>
+  </section>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the Claims Desk</h2>
+    <p>Ask what a claim needs or how long it takes. Your messages and the page data it reads go to the AI provider you choose below, not to us.</p>
+    <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
