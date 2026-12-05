@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "nodstar_concierge",
+      "front_man": "concierge_assistant",
+      "aliases": [
+        "nodstar_concierge",
+        "concierge_assistant"
+      ],
+      "url": "nodstar_concierge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
